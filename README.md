@@ -60,10 +60,12 @@ instead of hunting for a glyph.
 - **Top strip** above the keys holds compact switches, so the key rows keep
   their space for letters: `ᚠ` / `Aa` flips between the futhorc board and a
   normal Latin board (Gboard-like layout; digits are long-press on the top
-  row), `⇄` turns on Latin → rune typing, `☺` opens the emoji board, `⌨▾`
-  opens the system keyboard switcher, and `⚙` opens the theme manager. The
-  same strip shows which layer you are on (`runes`, `forms`, `symbols`,
-  `latin`, `emoji`).
+  row), `⇄` turns on Latin → rune typing, `☺` opens the emoji board, `⎘`
+  pastes the current clipboard text, `⌨▾` opens the system keyboard switcher,
+  and `⚙` opens the theme manager. Android only lets the default IME read the
+  clipboard, so the paste button shows a hint until this keyboard is selected
+  as the default. The same strip shows which layer you are on (`runes`,
+  `forms`, `symbols`, `latin`, `emoji`).
 - **The emoji board** has nine categories of 27 emoji — faces, people, nature,
   food, travel, fun, objects, symbols, flags (with the British flags first) —
   and a tab row under them to switch page. Tapping a tab twice does nothing;

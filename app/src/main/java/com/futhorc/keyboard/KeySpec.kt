@@ -52,6 +52,9 @@ enum class KeyAction {
 
     /** Open the in-app theme manager from the keyboard's top bar. */
     THEMES,
+
+    /** Paste the current clipboard text into the focused field. */
+    PASTE,
 }
 
 /**

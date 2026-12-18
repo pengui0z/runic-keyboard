@@ -53,6 +53,9 @@ class RuneKeyboardView @JvmOverloads constructor(
 
         /** The top-bar cogwheel was tapped. */
         fun onThemes()
+
+        /** The top-bar clipboard button was tapped. */
+        fun onPaste()
     }
 
     var listener: Listener? = null
@@ -474,6 +477,7 @@ class RuneKeyboardView @JvmOverloads constructor(
         if (layer != Layer.EMOJI) {
             buttons += ChromeButton(KeyAction.TO_EMOJI, symbol("☺", "em"), accent = false)
         }
+        buttons += ChromeButton(KeyAction.PASTE, symbol("⎘", "⧉"), accent = false)
         buttons += ChromeButton(KeyAction.GLOBE, symbol("⌨", "kb") + "▾", accent = false)
         buttons += ChromeButton(KeyAction.THEMES, cogLabel(), accent = false)
         var right = width - padH
@@ -902,6 +906,7 @@ class RuneKeyboardView @JvmOverloads constructor(
             KeyAction.ENTER -> listener?.onEnter()
             KeyAction.GLOBE -> listener?.onGlobe()
             KeyAction.THEMES -> listener?.onThemes()
+            KeyAction.PASTE -> listener?.onPaste()
             KeyAction.NONE -> Unit
 
             KeyAction.SHIFT -> when (layer) {

@@ -1,6 +1,7 @@
 package com.futhorc.keyboard
 
 import android.content.BroadcastReceiver
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -26,6 +27,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.Toast
 import kotlin.math.max
 
 /**
@@ -394,6 +396,21 @@ class FuthorcIme : InputMethodService(), RuneKeyboardView.Listener {
         val intent = Intent(this, ThemeActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         runCatching { startActivity(intent) }
+    }
+
+    override fun onPaste() {
+        val manager = getSystemService(ClipboardManager::class.java) ?: return
+        val text = runCatching {
+            manager.primaryClip?.let { clip ->
+                if (clip.itemCount > 0) clip.getItemAt(0).coerceToText(this).toString() else null
+            }
+        }.getOrNull()
+        if (text.isNullOrEmpty()) {
+            Toast.makeText(this, "Clipboard empty — set this keyboard as default to read it", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val connection = currentInputConnection ?: return
+        connection.commitText(text, 1)
     }
 
     /** Remember a board the user picked, so the next session opens on it. */

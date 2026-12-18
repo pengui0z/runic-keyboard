@@ -28,6 +28,14 @@
             android:exported="false"
             android:label="@string/theme_manager_title" />
 
+        <!-- Temporary cache for clipboard images handed to editors through
+             commitContent. The granted URI points only at files in our cache. -->
+        <provider
+            android:name=".ClipboardImageProvider"
+            android:authorities="${applicationId}.clipboard"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+
         <!-- The input method itself. BIND_INPUT_METHOD keeps other apps from
              binding to this service; the system holds that permission. -->
         <service

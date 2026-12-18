@@ -11,8 +11,8 @@ android {
         applicationId = "com.futhorc.keyboard"
         minSdk = 26
         targetSdk = 34
-        versionCode = 36
-        versionName = "1.34"
+        versionCode = 37
+        versionName = "1.35"
     }
 
     signingConfigs {

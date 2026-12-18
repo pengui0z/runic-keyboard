@@ -28,6 +28,7 @@ permission.
 | `MainActivity.kt` | Onboarding: enable, select, and a shortcut to the theme manager. |
 | `ThemeActivity.kt` / `ThemeStore.kt` | In-app theme manager and its local settings. |
 | `CropPreviewView.kt` | Drag/pinch crop preview for image and video wallpapers. |
+| `ClipboardImageProvider.kt` | Temporary, permission-scoped cache used when pasting a copied image. |
 | `RunePadActivity.kt` | Debug-only scratchpad in the bundled font + tap-to-insert cheat sheet. |
 
 It deliberately does **not** use `android.inputmethodservice.KeyboardView`
@@ -61,11 +62,13 @@ instead of hunting for a glyph.
   their space for letters: `ᚠ` / `Aa` flips between the futhorc board and a
   normal Latin board (Gboard-like layout; digits are long-press on the top
   row), `⇄` turns on Latin → rune typing, `☺` opens the emoji board, `⎘`
-  pastes the current clipboard text, `⌨▾` opens the system keyboard switcher,
-  and `⚙` opens the theme manager. Android only lets the default IME read the
-  clipboard, so the paste button shows a hint until this keyboard is selected
-  as the default. The same strip shows which layer you are on (`runes`,
-  `forms`, `symbols`, `latin`, `emoji`).
+  pastes the current clipboard text or copied image, `⌨▾` opens the system
+  keyboard switcher, and `⚙` opens the theme manager. Android only lets the
+  default IME read the clipboard, so the paste button shows a hint until this
+  keyboard is selected as the default. Images are handed to fields that
+  advertise `image/*` support via `commitContent`; other fields show a short
+  hint. The same strip shows which layer you are on (`runes`, `forms`,
+  `symbols`, `latin`, `emoji`).
 - **The emoji board** has nine categories of 27 emoji — faces, people, nature,
   food, travel, fun, objects, symbols, flags (with the British flags first) —
   and a tab row under them to switch page. Tapping a tab twice does nothing;

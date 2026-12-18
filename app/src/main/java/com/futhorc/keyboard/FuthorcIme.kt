@@ -1,6 +1,8 @@
 package com.futhorc.keyboard
 
 import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -24,10 +26,15 @@ import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputContentInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.Toast
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import kotlin.math.max
 
 /**
@@ -262,6 +269,7 @@ class FuthorcIme : InputMethodService(), RuneKeyboardView.Listener {
     override fun onDestroy() {
         unregisterThemeReceiver()
         releaseWallpaper()
+        clearClipboardImageCache()
         super.onDestroy()
     }
 
@@ -400,9 +408,19 @@ class FuthorcIme : InputMethodService(), RuneKeyboardView.Listener {
 
     override fun onPaste() {
         val manager = getSystemService(ClipboardManager::class.java) ?: return
+        val clip = manager.primaryClip
+        val imageMime = clipboardImageMime(clip)
+        if (imageMime != null) {
+            commitClipboardImage(clip!!, imageMime)
+            return
+        }
         val text = runCatching {
-            manager.primaryClip?.let { clip ->
-                if (clip.itemCount > 0) clip.getItemAt(0).coerceToText(this).toString() else null
+            clip?.let { current ->
+                if (current.itemCount > 0) {
+                    current.getItemAt(0).coerceToText(this).toString()
+                } else {
+                    null
+                }
             }
         }.getOrNull()
         if (text.isNullOrEmpty()) {
@@ -411,6 +429,96 @@ class FuthorcIme : InputMethodService(), RuneKeyboardView.Listener {
         }
         val connection = currentInputConnection ?: return
         connection.commitText(text, 1)
+    }
+
+    private fun clipboardImageMime(clip: ClipData?): String? {
+        if (clip == null) return null
+        for (index in 0 until clip.description.mimeTypeCount) {
+            val mime = ClipboardImageProvider.normalizedImageMime(
+                clip.description.getMimeType(index),
+            )
+            if (mime != null) return mime
+        }
+        return null
+    }
+
+    private fun commitClipboardImage(clip: ClipData, mimeType: String) {
+        val editor = currentInputEditorInfo
+        val accepted = editor?.contentMimeTypes?.any { supported ->
+            ClipDescription.compareMimeTypes(mimeType, supported)
+        } == true
+        if (!accepted) {
+            Toast.makeText(this, "This field does not accept images", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val file = cacheClipboardImage(clip, mimeType)
+        if (file == null) {
+            Toast.makeText(this, "Could not read the copied image", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val contentInfo = InputContentInfo(
+            ClipboardImageProvider.uriFor(this, file),
+            ClipDescription("Copied image", arrayOf(mimeType)),
+            null,
+        )
+        val committed = runCatching {
+            currentInputConnection?.commitContent(
+                contentInfo,
+                InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION,
+                null,
+            ) == true
+        }.getOrDefault(false)
+        if (!committed) {
+            runCatching { file.delete() }
+            Toast.makeText(this, "This field did not accept the image", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Copy the clipboard URI into our own cache so the editor can be granted access. */
+    private fun cacheClipboardImage(clip: ClipData, mimeType: String): File? {
+        val source = (0 until clip.itemCount)
+            .map { clip.getItemAt(it).uri }
+            .firstOrNull { it != null } ?: return null
+        val extension = ClipboardImageProvider.extensionFor(mimeType) ?: return null
+        val directory = File(cacheDir, ClipboardImageProvider.DIRECTORY)
+        if (!directory.isDirectory && !directory.mkdirs()) return null
+        runCatching {
+            directory.listFiles()?.forEach { runCatching { it.delete() } }
+        }
+        val file = File(directory, "clip-${System.nanoTime()}.$extension")
+        return try {
+            contentResolver.openInputStream(source)?.use { input ->
+                FileOutputStream(file).use { output ->
+                    val buffer = ByteArray(64 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        total += read
+                        if (total > MAX_CLIPBOARD_IMAGE_BYTES) {
+                            throw IOException("clipboard image too large")
+                        }
+                        output.write(buffer, 0, read)
+                    }
+                }
+            } ?: return null
+            if (file.length() == 0L) {
+                runCatching { file.delete() }
+                null
+            } else {
+                file
+            }
+        } catch (_: Throwable) {
+            runCatching { file.delete() }
+            null
+        }
+    }
+
+    private fun clearClipboardImageCache() {
+        runCatching {
+            File(cacheDir, ClipboardImageProvider.DIRECTORY).listFiles()
+                ?.forEach { runCatching { it.delete() } }
+        }
     }
 
     /** Remember a board the user picked, so the next session opens on it. */
@@ -826,6 +934,7 @@ class FuthorcIme : InputMethodService(), RuneKeyboardView.Listener {
     }
 
     private companion object {
+        const val MAX_CLIPBOARD_IMAGE_BYTES = 20L * 1024L * 1024L
         /** Which board to reopen on: "RUNES" or "LATIN". */
         const val KEY_BOARD = "board"
         /** Which rune set the rune boards render. */

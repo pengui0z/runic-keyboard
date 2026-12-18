@@ -1,0 +1,3 @@
+- Replace the word list with the redistributable SCOWL word list.
+- Add an unsigned F-Droid build type and upstream metadata.
+- Paste copied images into fields that accept images.

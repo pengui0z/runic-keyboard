@@ -11,8 +11,8 @@ android {
         applicationId = "com.futhorc.keyboard"
         minSdk = 26
         targetSdk = 34
-        versionCode = 37
-        versionName = "1.35"
+        versionCode = 38
+        versionName = "1.36"
     }
 
     signingConfigs {
@@ -31,9 +31,19 @@ android {
             // Developer build keeps the uploaded wallpaper and the rune pad.
             buildConfigField("boolean", "PUBLIC_BUILD", "false")
         }
+        // F-Droid builds this type from a checkout with no keystore, so it
+        // stays unsigned for F-Droid to sign itself. Locally it uses the same
+        // public identity and key as the "public" build below.
         release {
+            applicationIdSuffix = ".public"
+            versionNameSuffix = "-public"
+            isDebuggable = false
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("public")
+            signingConfig = if (file("public-keystore.jks").isFile) {
+                signingConfigs.getByName("public")
+            } else {
+                null
+            }
             buildConfigField("boolean", "PUBLIC_BUILD", "true")
         }
         // Public, stripped build: new package suffix and signing key, no

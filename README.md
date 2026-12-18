@@ -106,9 +106,21 @@ The keyboard panel keeps a fixed height as you switch layers (the Latin board is
 
 ## Prebuilt APK
 
-The latest public build is in `releases/RunicKeyboard-public-1.35.apk`, with a
+The latest public build is in `releases/RunicKeyboard-public-1.36.apk`, with a
 SHA-256 checksum beside it. It installs beside the developer build and contains
 no personal wallpaper.
+
+## F-Droid
+
+`fdroiddata/com.futhorc.keyboard.public.yml` is a ready-to-copy metadata file
+for a merge request to [fdroiddata](https://gitlab.com/fdroid/fdroiddata).
+The `release` Gradle task builds the same public app from source with no
+keystore, so F-Droid can sign the APK itself. `fastlane/metadata/android/en-US`
+holds the summary, description and changelog that F-Droid reads from upstream.
+
+The word list was rebuilt from SCOWL (Debian `scowl`) because the earlier
+frequency list was not redistributable. Font, emoji and word-list notices are
+in `THIRD_PARTY.md` and `licenses/`.
 
 ## Build
 

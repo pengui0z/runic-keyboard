@@ -1,0 +1,16 @@
+Runic Keyboard is an offline Android keyboard for writing runes and ordinary
+Latin text. It includes five rune sets (Elder and Younger Futhark, Futhorc,
+Dovahzul and Valmar), Latin and symbols boards, an emoji board with search,
+transliteration from Latin letters to runes, autocorrect, suggestions and a
+compact top bar for switching boards, pasting text or images, choosing a
+keyboard and opening the theme manager.
+
+The theme manager offers Light, Dark and Original (brown) palettes, adjustable
+key opacity, and image or video backgrounds from your own storage. Images and
+videos can be cropped or stretched; the crop, wallpaper and opacity settings
+are saved locally. Nothing is uploaded and the keyboard needs no network
+permission.
+
+On first use, the app explains how to enable Runic Keyboard in Android
+settings and provides a way back after you enable it. The public build installs
+alongside the developer build and contains no personal wallpaper.

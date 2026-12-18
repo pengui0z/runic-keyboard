@@ -104,6 +104,12 @@ instead of hunting for a glyph.
 The keyboard panel keeps a fixed height as you switch layers (the Latin board is four rows; the rune and symbol boards are five).
 
 
+## Prebuilt APK
+
+The latest public build is in `releases/RunicKeyboard-public-1.35.apk`, with a
+SHA-256 checksum beside it. It installs beside the developer build and contains
+no personal wallpaper.
+
 ## Build
 
 Requires JDK 17 and the Android SDK (platform 34, build-tools 34.0.0).

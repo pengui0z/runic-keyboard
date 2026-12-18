@@ -6,6 +6,7 @@ local.properties
 .DS_Store
 captures/
 *.apk
+!releases/*.apk
 *.jks
 
 # Personal debug-only wallpaper and generated caches stay local.

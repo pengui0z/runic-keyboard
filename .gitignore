@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+*.apk
+*.jks
+
+# Personal debug-only wallpaper and generated caches stay local.
+app/src/debug/res/raw/keyboard_bg.mp4
+tools/__pycache__/

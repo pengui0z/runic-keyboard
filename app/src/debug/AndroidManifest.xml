@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Developer-only scratchpad; absent from the public build. -->
+    <application>
+        <activity
+            android:name=".RunePadActivity"
+            android:exported="false"
+            android:label="@string/runepad_title" />
+    </application>
+
+</manifest>

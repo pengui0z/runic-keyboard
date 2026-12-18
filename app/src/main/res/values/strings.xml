@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Runic Keyboard</string>
+    <string name="ime_name">Runic Keyboard</string>
+    <string name="subtype_label">Runic Keyboard</string>
+    <string name="runepad_title">Rune Pad</string>
+    <string name="theme_manager_title">Theme manager</string>
+</resources>

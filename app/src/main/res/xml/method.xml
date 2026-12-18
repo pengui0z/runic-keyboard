@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.futhorc.keyboard.MainActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+
+    <!-- No android:isAsciiCapable: we are deliberately not a "plain" Latin
+         keyboard, so the system won't pick us for ASCII-only fields. -->
+    <subtype
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeLocale="ang"
+        android:languageTag="ang"
+        android:label="@string/subtype_label" />
+
+</input-method>

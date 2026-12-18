@@ -12,12 +12,12 @@ AutoName: Runic Keyboard
 
 RepoType: git
 Repo: https://github.com/pengui0z/runic-keyboard.git
-Binaries: https://github.com/pengui0z/runic-keyboard/raw/main/releases/RunicKeyboard-public-1.36.apk
+Binaries: https://github.com/pengui0z/runic-keyboard/raw/main/releases/RunicKeyboard-public-%v.apk
 
 Builds:
   - versionName: '1.36-public'
     versionCode: 38
-    commit: 39f4221bf67c9ce5570e17da6a3982473afb983b
+    commit: de6e281ce746e7606ad860ee3aee0e75d40308c6
     subdir: app
     rm:
       - releases
@@ -27,7 +27,7 @@ Builds:
       - gradle/wrapper/gradle-wrapper.jar
       - app/src/main/assets/fonts/NotoSansRunic-Regular.ttf
     gradle:
-      - yes
+      - 'yes'
 
 AllowedAPKSigningKeys: b016481d554a58243b86f44f8ef01a95b164ac04f575cbb84b23b54e5adbf99d
 

@@ -1,0 +1,47 @@
+Categories:
+  - Keyboard & IME
+  - Theming
+License: MIT
+AuthorName: pengui0z
+AuthorWebSite: https://github.com/pengui0z
+SourceCode: https://github.com/pengui0z/runic-keyboard
+IssueTracker: https://github.com/pengui0z/runic-keyboard/issues
+Changelog: https://github.com/pengui0z/runic-keyboard/releases
+
+AutoName: Runic Keyboard
+
+RepoType: git
+Repo: https://github.com/pengui0z/runic-keyboard.git
+Binaries: https://github.com/pengui0z/runic-keyboard/raw/main/releases/RunicKeyboard-public-1.36.apk
+
+Builds:
+  - versionName: '1.36-public'
+    versionCode: 38
+    commit: 39f4221bf67c9ce5570e17da6a3982473afb983b
+    subdir: app
+    rm:
+      - releases
+    scandelete:
+      - releases
+    scanignore:
+      - gradle/wrapper/gradle-wrapper.jar
+      - app/src/main/assets/fonts/NotoSansRunic-Regular.ttf
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: b016481d554a58243b86f44f8ef01a95b164ac04f575cbb84b23b54e5adbf99d
+
+MaintainerNotes: |-
+  Build the `release` type with `gradle assembleRelease`. The public keystore
+  is gitignored; when it is absent the build is unsigned and F-Droid signs it.
+  The GitHub reference APK in `releases/` uses the same source and version.
+  Font, emoji and word-list licences are in THIRD_PARTY.md and licenses/.
+  Auto-update checks are static because upstream version names carry a
+  `-public` suffix; release tags use `vX.Y`. The application ID uses the
+  project name `futhorc`; changing it to a developer-owned domain would make a
+  new install identity, so that is left as a deliberate choice for review.
+
+AutoUpdateMode: None
+UpdateCheckMode: Static
+CurrentVersion: '1.36-public'
+CurrentVersionCode: 38

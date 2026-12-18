@@ -106,9 +106,10 @@ The keyboard panel keeps a fixed height as you switch layers (the Latin board is
 
 ## Prebuilt APK
 
-The latest public build is in `releases/RunicKeyboard-public-1.36.apk`, with a
-SHA-256 checksum beside it. It installs beside the developer build and contains
-no personal wallpaper.
+The latest public build is in `releases/RunicKeyboard-public-1.36-public.apk`,
+with a SHA-256 checksum beside it. The filename includes the full version name
+so F-Droid's `%v` binary pattern works. It installs beside the developer build
+and contains no personal wallpaper.
 
 ## F-Droid
 

@@ -359,6 +359,21 @@ object Layouts {
                 )
             }
 
+            Layer.NUMBER -> listOf(
+                listOf("+", "1", "2", "3", "-").map { KeySpec(KeyAction.TEXT, it) },
+                listOf("(", "4", "5", "6", ")").map { KeySpec(KeyAction.TEXT, it) },
+                listOf("*", "7", "8", "9", "/").map { KeySpec(KeyAction.TEXT, it) },
+                listOf(
+                    KeySpec(KeyAction.TO_LATIN, "ABC", width = 1.2f),
+                    KeySpec(KeyAction.TEXT, ",", width = 0.8f),
+                    KeySpec(KeyAction.TEXT, "0", width = 1f),
+                    KeySpec(KeyAction.TEXT, ".", width = 0.8f),
+                    KeySpec(KeyAction.SPACE, "space", width = 1.2f),
+                    backspace(1.0f),
+                    KeySpec(KeyAction.ENTER, enterLabel, width = 1.2f, accent = true),
+                ),
+            )
+
             Layer.EMOJI -> {
                 val source = if (emojiResults.isNotEmpty()) emojiResults else Emoji.all
                 val pageSize = EMOJI_COLUMNS * EMOJI_ROWS

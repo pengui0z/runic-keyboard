@@ -1,7 +1,7 @@
 package com.futhorc.keyboard
 
 /** The keyboard layers. */
-enum class Layer { RUNES, ALT, SYMBOLS, LATIN, EMOJI, EMOJI_SEARCH }
+enum class Layer { RUNES, ALT, SYMBOLS, LATIN, EMOJI, EMOJI_SEARCH, NUMBER }
 
 enum class RuneSet(val label: String) {
     FUTHORC("Anglo-Saxon futhorc"),
@@ -27,6 +27,7 @@ enum class KeyAction {
     TO_ALT,
     TO_SYMBOLS,
     TO_LATIN,
+    TO_NUMBER,
     TO_EMOJI,
     TRANSLIT,
 

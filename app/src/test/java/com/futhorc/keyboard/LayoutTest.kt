@@ -22,9 +22,23 @@ class LayoutTest {
     @Test
     fun layerRowCounts() {
         for (layer in Layer.values()) {
-            val expected = if (layer == Layer.LATIN) 4 else 5
+            val expected = if (layer == Layer.LATIN || layer == Layer.NUMBER) 4 else 5
             assertEquals("layer $layer", expected, rows(layer).size)
         }
+    }
+
+    @Test
+    fun numberPadHasDigitsAndBasicControls() {
+        val board = rows(Layer.NUMBER)
+        assertEquals(4, board.size)
+        val labels = board.flatten().filter { it.action != KeyAction.NONE }.map { it.label }
+        for (d in "0123456789") assertTrue("missing $d", labels.contains(d.toString()))
+        assertTrue(labels.contains("ABC"))
+        assertTrue(labels.contains("."))
+        assertTrue(labels.contains("-"))
+        assertTrue(board.flatten().any { it.action == KeyAction.BACKSPACE })
+        assertTrue(board.flatten().any { it.action == KeyAction.ENTER })
+        assertTrue(board.flatten().any { it.action == KeyAction.SPACE })
     }
 
     @Test

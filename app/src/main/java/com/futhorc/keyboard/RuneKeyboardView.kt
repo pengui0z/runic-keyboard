@@ -643,6 +643,7 @@ class RuneKeyboardView @JvmOverloads constructor(
         Layer.LATIN -> if (translit) "latin·tr" else "latin"
         Layer.EMOJI -> "emoji"
         Layer.EMOJI_SEARCH -> "emoji srch"
+        Layer.NUMBER -> "123"
     }
 
     /** True for labels that are emoji rather than letters. */
@@ -913,6 +914,7 @@ class RuneKeyboardView @JvmOverloads constructor(
                 Layer.RUNES -> layer = Layer.ALT
                 Layer.ALT -> layer = Layer.RUNES
                 Layer.SYMBOLS -> layer = Layer.RUNES
+                Layer.NUMBER -> layer = Layer.SYMBOLS
                 Layer.EMOJI, Layer.EMOJI_SEARCH -> layer = Layer.RUNES
                 Layer.LATIN -> {
                     latinShift = !latinShift
@@ -930,6 +932,7 @@ class RuneKeyboardView @JvmOverloads constructor(
 
             KeyAction.MORE_SYMBOLS -> showMoreSymbolsMenu()
             KeyAction.TO_LATIN -> layer = Layer.LATIN
+            KeyAction.TO_NUMBER -> layer = Layer.NUMBER
             KeyAction.TO_EMOJI -> {
                 if (layer != Layer.EMOJI && layer != Layer.SYMBOLS) emojiReturn = layer
                 emojiPage = 0

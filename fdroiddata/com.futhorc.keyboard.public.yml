@@ -15,9 +15,9 @@ Repo: https://github.com/pengui0z/runic-keyboard.git
 Binaries: https://github.com/pengui0z/runic-keyboard/raw/main/releases/RunicKeyboard-public-%v.apk
 
 Builds:
-  - versionName: '1.36-public'
-    versionCode: 38
-    commit: de6e281ce746e7606ad860ee3aee0e75d40308c6
+  - versionName: '1.37-public'
+    versionCode: 39
+    commit: efdb6207b9cc94faf0d152c4246e64ee176ddd37
     subdir: app
     rm:
       - releases
@@ -43,5 +43,5 @@ MaintainerNotes: |-
 
 AutoUpdateMode: None
 UpdateCheckMode: Static
-CurrentVersion: '1.36-public'
-CurrentVersionCode: 38
+CurrentVersion: '1.37-public'
+CurrentVersionCode: 39

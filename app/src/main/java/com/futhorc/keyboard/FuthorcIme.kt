@@ -219,11 +219,17 @@ class FuthorcIme : InputMethodService(), RuneKeyboardView.Listener {
         view.hideSuggestions()
         view.enterLabel = enterLabelFor(info)
         view.runeSet = rememberedRuneSet()
-        // Fields that need plain letters get the Latin board; everywhere else
-        // reopen on whichever board was last in use, instead of always
-        // snapping back to futhorc. Addresses get no suggestions.
-        suggestionsAllowed = !needsLatin(info)
-        chooseBoard(view, if (needsLatin(info)) Layer.LATIN else rememberedBoard())
+        // Number-only fields get the keypad automatically. Password/URL/email
+        // fields get plain Latin. Everywhere else reopen on the last board.
+        val numberField = isNumberField(info)
+        val latinField = needsLatin(info)
+        suggestionsAllowed = !latinField && !numberField
+        val board = when {
+            numberField -> Layer.NUMBER
+            latinField -> Layer.LATIN
+            else -> rememberedBoard()
+        }
+        chooseBoard(view, board)
         startWallpaper()
     }
 
@@ -277,17 +283,23 @@ class FuthorcIme : InputMethodService(), RuneKeyboardView.Listener {
 
     // ---- editor helpers ------------------------------------------------
 
+    /** Number/phone/datetime fields get the keypad automatically. */
+    private fun isNumberField(info: EditorInfo): Boolean {
+        return when (info.inputType and InputType.TYPE_MASK_CLASS) {
+            InputType.TYPE_CLASS_NUMBER,
+            InputType.TYPE_CLASS_PHONE,
+            InputType.TYPE_CLASS_DATETIME -> true
+            else -> false
+        }
+    }
+
     /**
-     * Runes are not usable in a password, URL or number field, and typing
+     * Runes are not usable in a password, URL or email field, and typing
      * them there is actively annoying, so those get a plain Latin board.
      */
     private fun needsLatin(info: EditorInfo): Boolean {
         val type = info.inputType
         return when (type and InputType.TYPE_MASK_CLASS) {
-            InputType.TYPE_CLASS_NUMBER,
-            InputType.TYPE_CLASS_PHONE,
-            InputType.TYPE_CLASS_DATETIME -> true
-
             InputType.TYPE_CLASS_TEXT -> when (type and InputType.TYPE_MASK_VARIATION) {
                 InputType.TYPE_TEXT_VARIATION_PASSWORD,
                 InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD,
